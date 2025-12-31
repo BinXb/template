@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useUserStore } from '../stores/user'
+import { usePermissionStore } from '../stores/modules/permission'
 
 // 静态路由
 const staticRoutes = [
@@ -34,7 +35,7 @@ const dynamicRoutes = [
     name: 'Dashboard',
     component: () => import('../layout/index.vue'),
     meta: {
-      title: '仪表盘',
+      title: '首页',
       icon: 'el-icon-menu'
     },
     children: [
@@ -97,19 +98,25 @@ const router = createRouter({
 router.beforeEach(async (to, from, next) => {
   const userStore = useUserStore()
   const token = userStore.token
-
   document.title = to.meta.title ? `${to.meta.title} - 系统` : '系统'
+  // debugger;
+  // 已登录，访问登录页，重定向到首页
+  if (to.path === '/login' && token) {
+    next('/dashboard')
+    return
+  }
 
-  if (['/login', '/404'].includes(to.path)) {
+  // 白名单路由，无需登录
+  if (['/404'].includes(to.path)) {
     next()
     return
   }
 
-  if (!token) {
-    next('/login')
-    return
-  }
-  
+  // // 未登录，访问需要登录的路由，重定向到登录页
+  // if (!token) {
+  //   next('/login')
+  //   return
+  // }
   // 判断用户信息是否存在（注意：Pinia state 中的 ref 会自动解包）
   if (!userStore.userInfo || Object.keys(userStore.userInfo).length === 0) {
     try {
@@ -123,7 +130,17 @@ router.beforeEach(async (to, from, next) => {
     }
     return
   }
-
+  
+  // 确保动态路由已添加
+  const permissionStore = usePermissionStore()
+  if (!permissionStore.dynamicRoutesAdded) {
+    // 动态路由未添加，重新添加
+    await permissionStore.addDynamicRoutes(userStore.roles)
+    // 重新导航到目标路由
+    next({ ...to, replace: true })
+    return
+  }
+  
   next()
 })
 

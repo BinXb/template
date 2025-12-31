@@ -37,13 +37,6 @@
           >
             登录
           </el-button>
-          <el-button
-            type="primary"
-            @click="getUserInfo"
-            class="login-btn"
-          >
-            当前用户信息
-          </el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -91,7 +84,7 @@ const handleLogin = async () => {
     
     // 调用登录方法
     await userStore.login(loginForm.value)
-    
+
     // 登录成功，跳转到首页
     router.push('/dashboard')
   } catch (error) {
