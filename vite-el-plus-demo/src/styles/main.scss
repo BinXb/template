@@ -1,0 +1,44 @@
+// 引入主题变量 
+@use './theme-variables.scss' as theme;
+
+
+// 通用样式 
+:root { 
+  font-size: theme.$base-font-size; 
+  border-radius: theme.$base-border-radius; 
+} 
+
+
+// HTML元素应用主题样式，支持主题切换 
+html { 
+  @include theme.theme-style; 
+  // Element Plus 主题变量关联 
+  --el-color-primary: var(--color-primary); 
+  --el-bg-color: var(--color-background); 
+  --el-text-color-primary: var(--color-text); 
+  --el-border-color: var(--color-border); 
+} 
+
+
+// 全局样式（使用 CSS 变量） 
+body { 
+  background-color: var(--color-background); 
+  color: var(--color-text); 
+  transition: background-color 0.3s, color 0.3s; 
+} 
+
+
+// 示例：按钮样式 
+.btn { 
+  background-color: var(--color-primary); 
+  border: 1px solid var(--color-border); 
+  color: white; 
+  padding: 8px 16px; 
+  border-radius: theme.$base-border-radius; 
+  cursor: pointer; 
+
+
+  &:hover { 
+    opacity: 0.9; 
+  } 
+}

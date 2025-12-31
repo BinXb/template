@@ -1,0 +1,30 @@
+// 基础变量（通用）
+$base-font-size: 14px;
+$base-border-radius: 4px;
+
+// 混合器：注入主题样式 - 直接使用颜色值，避免map函数的作用域问题
+@mixin theme-style {
+  // 亮色主题
+  &.theme-light {
+    --color-primary: #409eff;
+    --color-background: #ffffff;
+    --color-text: #333333;
+    --color-border: #e5e7eb;
+  }
+
+  // 暗色主题
+  &.theme-dark {
+    --color-primary: #66b1ff;
+    --color-background: #1e1e20;
+    --color-text: #e5e7eb;
+    --color-border: #373740;
+  }
+
+  // 自定义主题
+  &.theme-custom {
+    --color-primary: #9d30e0;
+    --color-background: #f8f0fb;
+    --color-text: #5a2078;
+    --color-border: #e8d5f2;
+  }
+}
